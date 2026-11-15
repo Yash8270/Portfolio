@@ -3,7 +3,7 @@ import React from 'react';
 // --- Reusable Helper Component ---
 export default function SectionTitle({ title, summary }) {
   return (
-    <div className="text-center mb-16 max-w-3xl mx-auto">
+    <div className="portfolio-section-heading">
       <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">
         {title}
       </h2>
