@@ -58,11 +58,10 @@ export default function About({ data, resume, contact, role, socials, resumeUrl,
       canvas.width = 29;
       canvas.height = 42;
       const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
-      const zoom = 1.28;
-      const sourceWidth = canvas.width / scale / zoom;
-      const sourceHeight = canvas.height / scale / zoom;
+      const sourceWidth = canvas.width / scale;
+      const sourceHeight = canvas.height / scale;
       const sourceX = (image.naturalWidth - sourceWidth) / 2;
-      const sourceY = image.naturalHeight - sourceHeight;
+      const sourceY = Math.max(0, (image.naturalHeight - sourceHeight) * 0.2);
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.imageSmoothingEnabled = false;
       context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, canvas.width, canvas.height);
