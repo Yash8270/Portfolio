@@ -18,19 +18,22 @@ export default async function handler(req, res) {
       .json({ success: false, message: 'Please fill in all required fields.' });
   }
 
+  const emailUser = process.env.EMAIL_USER || process.env.REACT_APP_EMAIL_USER;
+  const emailPass = process.env.EMAIL_PASS || process.env.REACT_APP_EMAIL_PASS;
+
   // Create transporter
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-      user: process.env.REACT_APP_EMAIL_USER, // your email
-      pass: process.env.REACT_APP_EMAIL_PASS, // your Gmail app password
+      user: emailUser, // your email
+      pass: emailPass, // your Gmail app password
     },
   });
 
   // Email to you (the portfolio owner)
   const mailOptions = {
   from: email,
-  to: process.env.REACT_APP_EMAIL_USER,
+  to: emailUser,
   subject: `Portfolio Message: ${subject}`,
   html: `
     <div style="font-family: Fira Code, sans-serif; font-size: 15px; color: #333;">

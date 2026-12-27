@@ -46,7 +46,7 @@ function PortfolioPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
-  const resumeUrl = process.env.REACT_APP_RESUME || 'https://drive.google.com/file/d/1STp-G9ryVL0A8hFnTAg13_y14fhIgfd_/view?usp=sharing';
+  const resumeUrl = import.meta.env.VITE_RESUME || 'https://drive.google.com/file/d/1STp-G9ryVL0A8hFnTAg13_y14fhIgfd_/view?usp=sharing';
   const isAboutPage = pathname === '/about';
   const isResumePage = pathname === '/resume';
   const isContactPage = pathname === '/contact';

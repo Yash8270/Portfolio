@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import profile from '../assets/profile.jpeg';
 import Accordion from '../components/Accordion';
 import CTABand from '../components/CTABand';
-import PhotoGallery from '../components/PhotoGallery';
 import PixelIcon from '../components/PixelIcon';
 import { iconMap } from '../IconMap';
 import { usePortfolioSound } from '../sound/SoundContext';
@@ -145,8 +144,6 @@ export default function About({ data, resume, contact, role, socials, resumeUrl,
             </div>
           </section>
         )}
-
-        <PhotoGallery />
 
         <Accordion titleLead="Questions" titleBold="about me" items={aboutFaqs} />
         <CTABand contact={contact} socials={socials} resumeUrl={resumeUrl} />
